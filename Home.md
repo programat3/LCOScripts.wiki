@@ -1,5 +1,5 @@
 
-[Circular Heatmap](Home/Circular Heatmap)
+[Circular Heatmap](CircularHeatmap)
 
 
-[Logs](Home/Logs)
+[Logs](Logs)
