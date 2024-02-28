@@ -14,7 +14,7 @@ The Plotly Plugin for Grafana allows the user to make dynamic graphs. In this pa
 # Declaration and obtain Grafana data
 
 ```javascript
-if(data.series[0].length > 1){
+if(data.series[0].fields.length > 1){
   severity = data.series[0].fields[2].values;
   code = data.series[0].fields[0].values;
   message = data.series[0].fields[1].values;
