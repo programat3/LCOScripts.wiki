@@ -233,3 +233,17 @@ Finally, the graphics you want to graph are declared, and the dictionary is retu
 var data = [sensors1,sensors1A, heatmap1A, heatmap1R, sensors2,sensors2A,heatmap2A, heatmap2R, sensors3,sensors3A, heatmap3A, heatmap3R];
 return{data: data, layout: layout_circle, config: config}
 ```
+
+# Results
+## Baade Telescope
+- mirror heatmap
+![mirror heatmap](https://github.com/programat3/LCOScripts/blob/main/img/Mirror%20Heatmap%20(3).png)
+- cell heatmap
+![cell heatmap](https://github.com/programat3/LCOScripts/blob/main/img/Cell%20Heatmap%20(1).png)
+
+## Clay Telescope
+- mirror heatmap
+![mirror heatmap](https://github.com/programat3/LCOScripts/blob/main/img/Heatmap%20Mirror.png)
+- cell heatmap
+![cell heatmap](https://github.com/programat3/LCOScripts/blob/main/img/Cell%20Heatmap%20(2).png)
+
