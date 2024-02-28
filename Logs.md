@@ -4,7 +4,7 @@ The Plotly Plugin for Grafana allows the user to make dynamic graphs. In this pa
 
 `http://10.8.8.148/eds/logs?telescope=clay&start_ts=${__from:date:YYYY-MM-DDTHH}:${__from:date:mm}:${__from:date:ss}&severity=${Severity}&text=${keyword}`
 
-
+![diagram](https://raw.githubusercontent.com/programat3/LCOScripts/main/img/diagram.drawio.svg)
 
 - End-Point: From where the data is received
 - Telescope: Either 'baade' or 'clay', no capital letters
