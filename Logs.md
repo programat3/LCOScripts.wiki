@@ -1,18 +1,41 @@
 The Plotly Plugin for Grafana allows the user to make dynamic graphs. In this page we will explore how to make the table graph to display the logs. 
 
+# About the Query
+
+`http://10.8.8.148/eds/logs?telescope=clay&start_ts=${__from:date:YYYY-MM-DDTHH}:${__from:date:mm}:${__from:date:ss}&severity=${Severity}&text=${keyword}`
+
+
+
+- End-Point: From where the data is received
+- Telescope: Either 'baade' or 'clay', no capital letters
+- Date Format: We retrieve the starting date from the _'from'_ global variable, we call each variable with the ${variable_name} syntaxis, since this is a global variable we name it with '__', we also want a specific date format, that includes the ':' symbol. This is not supported by the grafana variable, so we divide the calling, getting the ':' symbol outside.
+- Custom variables: These are declared in the panel settings, they must be named and called with the same syntaxis, these variables are named 'Severity' (with a capital 'S') and 'keyword' (no capital letters), but the label in the panel is different.
+
 # Declaration and obtain Grafana data
 
 ```javascript
-severity = data.series[0].fields[2].values;
-code = data.series[0].fields[0].values;
-message = data.series[0].fields[1].values;
-subsystem = data.series[0].fields[3].values;
-ts = data.series[0].fields[4].values;
+if(data.series[0].length > 1){
+  severity = data.series[0].fields[2].values;
+  code = data.series[0].fields[0].values;
+  message = data.series[0].fields[1].values;
+  subsystem = data.series[0].fields[3].values;
+  ts = data.series[0].fields[4].values;
+}
 
+else{
+  severity = ['No Data']
+  code = ['No Data'];
+  message = ['No Data'];
+  subsystem = ['No Data'];
+  ts = ['No Data'];
+}
 ```
 
-We obtain the data that grafana (and our queries provide), for example on the line
-`severity = data.series[0].fields[2].values;` the list named _data_ is a reserved value, that stores all the data obtained by the data selector (our queries), then the sub-list _series_ stores all the queries avaible on the data source, the sub-sub-list _fields_ stores all the fields avaible on said query, finally the _values_ stores a list with all the avaible values from the query.
+We obtain the data that grafana (that our queries provide), for example on the line
+`severity = data.series[0].fields[2].values;` the list named _data_ (a reserved value) stores all the data obtained by the data selector (our queries), then the sub-list _series_ stores all the queries available on the data source, the sub-sub-list _fields_ stores all the fields available on said query, finally the _values_ stores a list with all the available values from the query.
+
+As we are working with multiple filters, there is a chance that **NO** data is retrieved, in that case we do not want our visualization to crash, so at the beginning of the code we decide whether there is data on our query, or if it only contains one field (the one that states the null value). 
+
 
 # Data Sanitization and values for filters
 
