@@ -10,6 +10,7 @@
 
 ## Data transforms to join queries
 
+![data transforms](https://github.com/programat3/LCOScripts/blob/main/img/Captura_de_pantalla_2024-02-28_102136.png)
 
 
 # Plotly
