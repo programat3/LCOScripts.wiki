@@ -1,3 +1,13 @@
+# About the Queries
+- `http://10.8.8.148/eds/tcsensors?telescope=clay`
+- `http://10.8.8.148/eds/tctemp?telescope=clay`
+
+
+
+- End-Point: From where the data is received
+- Type of query: tctemp contains ['id' and 'temperature'] / tcsensors contains ['id', 'x', 'y', 'z'], through code we join both queries.
+- Telescope: Either 'baade' or 'clay', no capital letters
+
 # Plotly
 The Plotly plugin is based on the "Plotly js" library.
 In the script section of the plugin, you must enter the js code that returns a dictionary with "data", "layout" and "config" (There are more options but those are used in all maps).
