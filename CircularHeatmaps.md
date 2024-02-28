@@ -2,7 +2,7 @@
 - `http://10.8.8.148/eds/tcsensors?telescope=clay`
 - `http://10.8.8.148/eds/tctemp?telescope=clay`
 
-
+![diagram](https://raw.githubusercontent.com/programat3/LCOScripts/main/img/diagram2.drawio.svg)
 
 - End-Point: From where the data is received
 - Type of query: tctemp contains ['id' and 'temperature'] / tcsensors contains ['id', 'x', 'y', 'z'], through code we join both queries.
