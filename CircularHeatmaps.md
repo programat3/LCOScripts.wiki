@@ -5,8 +5,12 @@
 ![diagram](https://raw.githubusercontent.com/programat3/LCOScripts/main/img/diagram2.drawio.svg)
 
 - End-Point: From where the data is received
-- Type of query: tctemp contains ['id' and 'temperature'] / tcsensors contains ['id', 'x', 'y', 'z'], through code we join both queries.
+- Type of query: tctemp contains ['id' and 'temperature'] / tcsensors contains ['id', 'x', 'y', 'z'], through a data transform we join both queries.
 - Telescope: Either 'baade' or 'clay', no capital letters
+
+## Data transforms to join queries
+
+
 
 # Plotly
 The Plotly plugin is based on the "Plotly js" library.
