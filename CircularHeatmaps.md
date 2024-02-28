@@ -12,6 +12,10 @@
 
 ![data transforms](https://github.com/programat3/LCOScripts/blob/main/img/Captura_de_pantalla_2024-02-28_102136.png)
 
+1. **Merge** : Joins both queries by id, but does not group them, so there are repeated ids with different data.
+2. **Convert Field Type** : We need temperature values as numbers, for some reason that declaration does not work on the back-end parser.
+3. **Group By** : Groups all ids into one row. We must declare which columns are calculated and which one we are going to group by.
+4. **Filter Data By Values** : The data does not come clean or normalized, some sensors do not work, and should not be graphed, those are in the coordinates (0,0,0), so we filter them out, there are also sensors that mark '-999' as temperature values, those are also filtered out. We also filter out _null_ values.
 
 # Plotly
 The Plotly plugin is based on the "Plotly js" library.
