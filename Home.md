@@ -22,3 +22,5 @@ On the other hand we need to display the temperatures of the cell, that are give
 ![logs graph](https://github.com/programat3/LCOScripts/blob/main/img/LOGS%20(1).png)
 ## Requirement
 Each telescope is controlled by a computer that runs many commands at once, launches alarms and displays information on the different systems it controls. This display is not optimal since it does not color the warnings or errors, and it is displayed in a small portion of the screen. We decided to showcase all logs on one panel for each telescope. As well as filtering by word and by severity.
+
+# Temperature Panel
